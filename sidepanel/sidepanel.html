@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIR Pro Setup Assist</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="brand-mark" aria-hidden="true">✦</div>
+    <div>
+      <p class="eyebrow">RingCentral AIR Pro</p>
+      <h1>Setup Assist</h1>
+    </div>
+    <div class="hero-actions">
+      <button id="openDebug" class="icon-button" title="Open debug window">⌘</button>
+      <button id="openPortal" class="icon-button" title="Open AIR Pro">↗</button>
+    </div>
+  </header>
+
+  <div id="authBanner" class="auth-banner pending">
+    <span class="status-dot"></span>
+    <span id="authText">Looking for your AIR Pro session…</span>
+  </div>
+
+  <nav class="view-toggle" aria-label="Assistant view">
+    <button id="showSetup" class="active" type="button">Setup Assist</button>
+    <button id="showChat" type="button">Chat</button>
+  </nav>
+  <div id="agentShortcut" class="agent-shortcut" hidden>
+    <span id="agentShortcutText">Agent created</span>
+    <button id="openAgentProfile" class="secondary">Open agent profile ↗</button>
+  </div>
+
+  <section id="setupView" class="view-panel">
+    <nav id="progress" class="progress" aria-label="Setup progress"></nav>
+    <main>
+    <section class="step-card" data-step="1">
+      <div class="step-heading"><span>1</span><div><h2>Name the agent</h2><p>Choose what admins will see and callers will hear.</p></div></div>
+      <label>Agent name<input id="agentName" autocomplete="off" placeholder="Paladar"></label>
+      <div class="actions"><button id="saveName" class="primary">Save and continue</button></div>
+    </section>
+
+    <section class="step-card" data-step="2" hidden>
+      <div class="step-heading"><span>2</span><div><h2>Add the company website</h2><p>A website FAQ skill will ground answers in public company information.</p></div></div>
+      <label>Company website<input id="website" type="url" placeholder="https://paladarlatinkitchen.com"></label>
+      <div id="agentSummary" class="result" hidden></div>
+      <div class="actions">
+        <button class="secondary back" data-target="1">Back</button>
+        <button id="createAgent" class="primary">Create AIR Pro agent</button>
+      </div>
+    </section>
+
+    <section class="step-card" data-step="3" hidden>
+      <div class="step-heading"><span>3</span><div><h2>Add skills</h2><p>Select the capabilities to configure in this setup.</p></div></div>
+      <label class="check-row"><input id="skillFaq" type="checkbox" checked><span><strong>Website FAQ</strong><small>Answers from the company website</small></span></label>
+      <label class="check-row"><input id="skillReservation" type="checkbox" checked><span><strong>Reservations</strong><small>Checks and books Google Calendar</small></span></label>
+      <label class="check-row"><input id="skillOrder" type="checkbox" checked><span><strong>Food orders</strong><small>Collects pickup orders for a backend</small></span></label>
+      <div id="skillResult" class="result" hidden></div>
+      <div class="actions">
+        <button class="secondary back" data-target="2">Back</button>
+        <button id="configureSkills" class="primary">Add selected skills</button>
+      </div>
+    </section>
+
+    <section class="step-card" data-step="4" hidden>
+      <div class="step-heading"><span>4</span><div><h2>Connect reservations</h2><p>Use an active Google Calendar connection for availability and bookings.</p></div></div>
+      <div id="calendarStatus" class="empty-state">No connection checked yet.</div>
+      <div class="button-stack">
+        <button id="findCalendar" class="secondary">Find Google Calendar connection</button>
+        <button id="openIntegrations" class="text-button">Open AIR Pro integrations ↗</button>
+      </div>
+      <div id="reservationResult" class="result" hidden></div>
+      <div class="actions">
+        <button class="secondary back" data-target="3">Back</button>
+        <button id="createReservation" class="primary" disabled>Create reservation skill</button>
+      </div>
+    </section>
+
+    <section class="step-card" data-step="5" hidden>
+      <div class="step-heading"><span>5</span><div><h2>Connect food orders</h2><p>Start with the included dummy backend, then replace it with the restaurant’s production action.</p></div></div>
+      <div class="callout warning"><strong>Demo boundary</strong><br>The local backend proves the order contract but cannot be reached by RingCentral’s cloud. Upload its OpenAPI file as a custom integration on a public HTTPS host for live calls.</div>
+      <label>Dummy backend URL<input id="backendUrl" value="http://127.0.0.1:8787"></label>
+      <details>
+        <summary>Optional AIR custom action connection</summary>
+        <label>Service name<input id="orderServiceName" placeholder="paladarOrders…"></label>
+        <label>Action ID<input id="orderActionId" placeholder="createOrder action ID"></label>
+        <label>Connection ID<input id="orderConnectionId" placeholder="Connection UUID"></label>
+      </details>
+      <div class="tester">
+        <h3>Send a test order</h3>
+        <div class="two-col"><label>Customer<input id="testCustomer" value="Jamie Lee"></label><label>Phone<input id="testPhone" value="+12165550199"></label></div>
+        <label>Items<textarea id="testItems" rows="3">2 × Cubano sandwich
+1 × plantains</textarea></label>
+        <button id="testOrder" class="secondary">Send to dummy backend</button>
+      </div>
+      <div id="orderResult" class="result" hidden></div>
+      <div class="actions">
+        <button class="secondary back" data-target="4">Back</button>
+        <button id="createOrderSkill" class="primary">Create order skill</button>
+      </div>
+    </section>
+
+    <section class="step-card" data-step="6" hidden>
+      <div class="step-heading"><span>6</span><div><h2>Connect a phone number &amp; publish</h2><p>A number assignment requires an available AIR license.</p></div></div>
+      <button id="loadNumbers" class="secondary full">Load available phone numbers</button>
+      <label>Phone number<select id="phoneNumber"><option value="">Choose a number</option></select></label>
+      <div class="callout">Selecting a publish action writes immediately. If RingCentral returns “No available licenses,” the agent remains unpublished or can be published without a number.</div>
+      <div id="publishResult" class="result" hidden></div>
+      <div class="actions vertical">
+        <button id="publishWithNumber" class="primary" disabled>Connect number &amp; publish</button>
+        <button id="publishWithoutNumber" class="secondary">Publish without a phone number</button>
+        <button class="text-button back" data-target="5">Back</button>
+      </div>
+    </section>
+    </main>
+
+    <footer>
+      <button id="resetLocal" class="text-button danger">Reset local setup state</button>
+      <p>This does not delete anything already created in RingCentral.</p>
+    </footer>
+  </section>
+
+  <section id="chatView" class="view-panel chat-view" hidden>
+    <details class="claude-panel">
+      <summary>Claude conversation engine <span id="claudeBadge">Off</span></summary>
+      <label class="check-row compact"><input id="claudeEnabled" type="checkbox"><span><strong>Use Claude for free-form chat</strong><small>Nova agent lookups remain direct and deterministic.</small></span></label>
+      <label>Anthropic API key<input id="claudeApiKey" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
+      <label>Claude model<input id="claudeModel" autocomplete="off" value="claude-sonnet-4-20250514"></label>
+      <button id="saveClaude" class="secondary full" type="button">Save Claude settings</button>
+      <p>Your key is stored in Chrome local extension storage and sent only to Anthropic. Chat messages are sent to Claude when enabled.</p>
+    </details>
+    <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+    <div class="chat-suggestions">
+      <button type="button" data-chat="List agents">List agents</button>
+      <button type="button" data-chat="Show setup status">Setup status</button>
+      <button type="button" data-chat="Configure reservation">Reservation</button>
+      <button type="button" data-chat="Configure food orders">Food orders</button>
+      <button type="button" data-chat="Connect a phone number">Publish</button>
+    </div>
+    <form id="chatForm" class="chat-form">
+      <label for="chatInput">Message AIR Pro Setup Assist</label>
+      <div><input id="chatInput" autocomplete="off" placeholder="What should I configure next?"><button id="chatSend" class="primary" type="submit">Send</button></div>
+    </form>
+  </section>
+  <div id="confetti" class="confetti-layer" aria-hidden="true"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

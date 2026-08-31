@@ -1,0 +1,97 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AIR Pro Dummy Restaurant Orders",
+    "version": "0.1.0",
+    "description": "Demo order API for AIR Pro setup. Replace the server URL with a public HTTPS deployment before importing into RingCentral."
+  },
+  "servers": [
+    { "url": "http://127.0.0.1:8787" }
+  ],
+  "paths": {
+    "/orders": {
+      "post": {
+        "operationId": "createPickupOrder",
+        "summary": "Create a confirmed pickup food order",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateOrder" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Order accepted",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Order" }
+              }
+            }
+          },
+          "400": { "description": "Invalid order" }
+        }
+      },
+      "get": {
+        "operationId": "listPickupOrders",
+        "summary": "List accepted demo orders",
+        "responses": { "200": { "description": "Order list" } }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getOrderBackendHealth",
+        "summary": "Check order backend availability",
+        "responses": { "200": { "description": "Backend is healthy" } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateOrder": {
+        "type": "object",
+        "required": ["customer", "items"],
+        "properties": {
+          "customer": {
+            "type": "object",
+            "required": ["name", "phone"],
+            "properties": {
+              "name": { "type": "string" },
+              "phone": { "type": "string" }
+            }
+          },
+          "pickupTime": { "type": "string", "description": "RFC3339 timestamp or ASAP" },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["description"],
+              "properties": {
+                "description": { "type": "string" },
+                "quantity": { "type": "integer", "minimum": 1 },
+                "modifiers": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          },
+          "notes": { "type": "string" }
+        }
+      },
+      "Order": {
+        "allOf": [
+          { "$ref": "#/components/schemas/CreateOrder" },
+          {
+            "type": "object",
+            "required": ["orderId", "status", "createdAt"],
+            "properties": {
+              "orderId": { "type": "string" },
+              "status": { "type": "string", "enum": ["accepted"] },
+              "createdAt": { "type": "string", "format": "date-time" }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

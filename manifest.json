@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "AIR Pro Setup Assist",
+  "version": "0.3.3",
+  "description": "A guided setup assistant for RingCentral AIR Pro agents, skills, integrations, and phone publishing.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "storage", "tabs", "activeTab", "windows"],
+  "host_permissions": [
+    "https://assistant.ringcentral.com/*",
+    "https://api.ringcentral.com/*",
+    "https://api.anthropic.com/*",
+    "http://127.0.0.1:8787/*",
+    "http://localhost:8787/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open AIR Pro Setup Assist",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://assistant.ringcentral.com/*"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["content/token-capture.js"],
+      "matches": ["https://assistant.ringcentral.com/*"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

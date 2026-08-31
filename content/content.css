@@ -1,0 +1,21 @@
+#air-pro-launcher {
+  all: initial;
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, #d95600, #ff7a1a);
+  box-shadow: 0 10px 28px rgba(145, 58, 0, 0.28);
+  font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+#air-pro-launcher:hover { transform: translateY(-1px); }
+#air-pro-launcher:focus-visible { outline: 3px solid #ffd2b3; outline-offset: 3px; }

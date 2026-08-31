@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIR Pro Setup Assist — Debug</title>
+  <link rel="stylesheet" href="debug.css">
+</head>
+<body>
+  <header>
+    <div><p>AIR Pro Setup Assist</p><h1>Debug window</h1></div>
+    <div class="header-actions"><button id="refresh">Refresh</button><button id="clear">Clear log</button></div>
+  </header>
+  <main>
+    <section class="card">
+      <div class="section-heading"><h2>Session</h2><span id="authBadge" class="badge">Checking…</span></div>
+      <dl>
+        <div><dt>Token</dt><dd id="tokenInfo">—</dd></div>
+        <div><dt>Captured</dt><dd id="capturedAt">—</dd></div>
+        <div><dt>Source</dt><dd id="source">—</dd></div>
+      </dl>
+      <p class="privacy">The debug window shows token length and capture time only. It never renders token contents, request bodies, or response bodies.</p>
+    </section>
+    <section class="card log-card">
+      <div class="section-heading"><h2>Events and API calls</h2><span id="eventCount" class="muted">0 events</span></div>
+      <div id="empty" class="empty">No debug events yet.</div>
+      <div id="events" class="events"></div>
+    </section>
+  </main>
+  <script type="module" src="debug.js"></script>
+</body>
+</html>
